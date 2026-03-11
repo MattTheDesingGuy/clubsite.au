@@ -16,9 +16,9 @@ export default function App() {
     const data = new FormData(form);
 
     try {
-      // ⚠️ Replace YOUR_FORM_ID with your actual Formspree form ID
+      // ⚠️ Replace mbdzolebwith your actual Formspree form ID
       // Sign up at https://formspree.io and create a form to get your ID
-      const res = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+      const res = await fetch("https://formspree.io/f/mbdzoleb", {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
