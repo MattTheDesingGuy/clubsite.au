@@ -1,25 +1,41 @@
 # Clubsite.au — Coming Soon Landing Page
 
-Temporary landing page for [clubsite.au](https://clubsite.au) while the full platform is under development. Hosted for free on GitHub Pages.
+Temporary landing page for [clubsite.au](https://clubsite.au) while the full platform is under development. Hosted on GitHub Pages with automated deploys.
 
 ## What is Clubsite?
 
 Clubsite is an Australian-built website and club management platform designed for sports clubs. Built by volunteers, for volunteers.
 
-## Setup
+## Tech Stack
 
-### 1. Enable GitHub Pages
+- **React 18** + **TypeScript**
+- **Vite** (build tool)
+- **Tailwind CSS v4**
+- **Framer Motion** (animations)
+- **Formspree** (form submissions)
 
-- Go to **Settings → Pages**
-- Set source to **Deploy from a branch**
-- Select **main** branch, **/ (root)** folder
-- Click **Save**
+## Quick Start
 
-### 2. Configure Custom Domain
+```bash
+pnpm install
+pnpm dev
+```
+
+## Setup for GitHub Pages
+
+### 1. Create a GitHub Repo
+
+Create a new **public** repo (e.g. `clubsite-landing`) and push this code to `main`.
+
+### 2. Enable GitHub Pages
+
+Go to **Settings → Pages → Build and deployment**. Change source to **GitHub Actions**. The included workflow (`.github/workflows/deploy.yml`) handles the rest — every push to `main` auto-builds and deploys.
+
+### 3. Configure Custom Domain
 
 In **Settings → Pages**, enter `clubsite.au` as the custom domain and tick **Enforce HTTPS**.
 
-### 3. DNS Configuration
+### 4. DNS Configuration
 
 Add these records at your domain registrar:
 
@@ -40,24 +56,41 @@ Add these records at your domain registrar:
 
 Replace `yourusername` with your GitHub username.
 
-### 4. Verify
+### 5. Set Up Formspree
 
-- DNS propagation can take up to 48 hours (usually much faster)
-- Check progress at [dnschecker.org](https://dnschecker.org)
-- HTTPS certificate is provisioned automatically by GitHub via Let's Encrypt
+1. Sign up at [formspree.io](https://formspree.io) (free tier = 50 submissions/month)
+2. Create a new form — you'll get an ID like `xyzabcde`
+3. Open `src/app/App.tsx` and replace `YOUR_FORM_ID` with your actual ID:
+
+```tsx
+const res = await fetch("https://formspree.io/f/xyzabcde", {
+```
+
+4. Push the change — the site auto-redeploys.
 
 ## Project Structure
 
 ```
 /
-├── index.html    ← Landing page
-├── CNAME         ← Custom domain config (auto-created by GitHub)
-└── README.md
+├── .github/workflows/deploy.yml   ← Auto-deploy on push to main
+├── public/
+│   ├── CNAME                      ← Custom domain config
+│   └── favicon.svg
+├── src/
+│   ├── app/
+│   │   ├── App.tsx                ← Main landing page + form
+│   │   └── components/            ← Logo, UI components
+│   ├── assets/                    ← Background image
+│   ├── styles/                    ← Tailwind, fonts, theme
+│   └── main.tsx                   ← Entry point
+├── index.html
+├── package.json
+└── vite.config.ts
 ```
 
 ## Making Changes
 
-Edit `index.html` and push to `main`. GitHub Pages will redeploy automatically within a couple of minutes.
+Edit files and push to `main`. GitHub Actions will build and deploy automatically within a couple of minutes.
 
 ## License
 
